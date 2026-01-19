@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyst Extension</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Analyst</h1>
+        
+        <div class="settings-section">
+            <label for="modelProvider">Model Provider:</label>
+            <select id="modelProvider">
+                <option value="ollama">Ollama (Local)</option>
+                <option value="openai">OpenAI (API)</option>
+            </select>
+        </div>
+
+        <div class="settings-section" id="ollamaSettings">
+            <label for="ollamaModel">Ollama Model:</label>
+            <input type="text" id="ollamaModel" placeholder="e.g., mistral, neural-chat" value="mistral">
+            <small>Model must be running locally on localhost:11434</small>
+        </div>
+
+        <div class="settings-section hidden" id="openaiSettings">
+            <label for="openaiKey">OpenAI API Key:</label>
+            <input type="password" id="openaiKey" placeholder="sk-...">
+            <label for="openaiModel">Model:</label>
+            <input type="text" id="openaiModel" placeholder="gpt-4 or gpt-3.5-turbo" value="gpt-3.5-turbo">
+        </div>
+
+        <div class="analysis-section">
+            <label for="analysisType">Analysis Type:</label>
+            <select id="analysisType">
+                <option value="summary">Summarize</option>
+                <option value="sentiment">Sentiment Analysis</option>
+                <option value="keywords">Extract Keywords</option>
+                <option value="custom">Custom Prompt</option>
+            </select>
+        </div>
+
+        <div class="custom-prompt-section hidden" id="customPromptSection">
+            <label for="customPrompt">Custom Prompt:</label>
+            <textarea id="customPrompt" placeholder="Enter your analysis prompt here..."></textarea>
+        </div>
+
+        <div class="text-section">
+            <label for="selectedText">Selected Text:</label>
+            <textarea id="selectedText" readonly placeholder="No text selected..."></textarea>
+        </div>
+
+        <div class="result-section hidden" id="resultSection">
+            <label>Analysis Result:</label>
+            <div id="result" class="result-box"></div>
+            <button id="copyButton" class="secondary-btn">Copy Result</button>
+        </div>
+
+        <div class="error-section hidden" id="errorSection">
+            <div id="errorMessage" class="error-box"></div>
+        </div>
+
+        <div class="button-section">
+            <button id="analyzeButton" class="primary-btn">Analyze</button>
+            <button id="clearButton" class="secondary-btn">Clear</button>
+            <button id="settingsButton" class="secondary-btn">⚙️</button>
+        </div>
+
+        <div class="status-section" id="statusSection">
+            <span id="status" class="status-text"></span>
+            <div id="loadingSpinner" class="spinner hidden"></div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+// Content script - runs on the page and handles text selection
+
+// Listen for messages from popup
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  if (request.action === 'getSelectedText') {
+    const selectedText = window.getSelection().toString().trim();
+    sendResponse({ text: selectedText });
+    return true;
+  }
+});
+
+console.log('Content script loaded');
